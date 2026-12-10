@@ -18,6 +18,8 @@ def main() -> None:
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     text = STORY.strip()
+    if "\n" in text or "\r" in text:
+        raise ValueError("story must be a single line")
     if not 1 <= len(text) <= 240:
         raise ValueError(f"story must be 1-240 chars, got {len(text)}")
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
